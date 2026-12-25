@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Feliz Navidad</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b2a4a, #0b1020);
+      font-family: 'Fira Code', 'Courier New', monospace;
+      color: #e6edf3;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flake {
+      position: absolute;
+      top: -10px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    .header {
+      background: #0d1117;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #30363d;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+    .content {
+      padding: 24px;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .keyword { color: #ff7b72; }
+    .func { color: #d2a8ff; }
+    .string { color: #a5d6ff; }
+    .comment { color: #8b949e; font-style: italic; }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #238636;
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #2ea043; }
+    #output {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      background: #0d1117;
+      border-left: 3px solid #2ea043;
+      border-radius: 6px;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+    }
+    #output h2 { color: #ffd700; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="card">
+    <div class="header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span style="margin-left: 8px;">navidad.js</span>
+    </div>
+    <div class="content">
+      <pre><span class="keyword">const</span> para = <span class="string">"Mi persona especial"</span>;
+<span class="keyword">const</span> deseos = [
+  <span class="string">"Mucha salud"</span>,
+  <span class="string">"Mil momentos juntos"</span>,
+  <span class="string">"Que nunca me faltes"</span>
+];
+
+<span class="keyword">function</span> <span class="func">felizNavidad</span>() {
+  <span class="comment">// Mi mejor regalo no está bajo el árbol</span>
+  <span class="keyword">return</span> <span class="string">`🎄 ¡Feliz Navidad, ${mi niña}! ❤️`</span>;
+}</pre>
+
+      <button onclick="ejecutar()">▶ Ejecutar código</button>
+
+      <div id="output">
+        <h2>🎄 ¡Feliz Navidad! ❤️</h2>
+        <p>Gracias por hacer que todo en mi vida funcione mejor. Mi mejor regalo siempre vas a ser tú.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function ejecutar() {
+      const out = document.getElementById('output');
+      out.style.display = 'block';
+    }
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 45; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'flake';
+      const size = Math.random() * 4 + 2 + 'px';
+      flake.style.width = size;
+      flake.style.height = size;
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = Math.random() * 5 + 4 + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
